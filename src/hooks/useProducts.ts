@@ -51,7 +51,7 @@ export function useProducts(categoryId?: string) {
       const dbProducts = data || [];
       setProducts(prev => {
         const combined = [...prev];
-        dbProducts.forEach(dbProd => {
+        dbProducts.forEach((dbProd: any) => {
           const idx = combined.findIndex(p => p.id === dbProd.id);
           if (idx === -1) {
             combined.push(dbProd);

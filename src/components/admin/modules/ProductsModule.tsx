@@ -86,7 +86,7 @@ export const ProductsModule = () => {
       description: item.short_description || "",
       calories: item.calories || "",
       composition: item.composition || "",
-      is_hidden: item.is_hidden
+      is_hidden: item.is_hidden || false
     });
     setShowAddModal(true);
   };

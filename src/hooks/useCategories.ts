@@ -46,7 +46,7 @@ export function useCategories() {
       const dbCategories = data || [];
       setCategories(prev => {
         const combined = [...prev];
-        dbCategories.forEach(dbCat => {
+        dbCategories.forEach((dbCat: any) => {
           const idx = combined.findIndex(c => c.id === dbCat.id);
           if (idx === -1) {
             combined.push(dbCat);

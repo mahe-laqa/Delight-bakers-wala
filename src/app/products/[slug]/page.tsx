@@ -202,7 +202,7 @@ export default function ProductDetailPage() {
                 <div>
                   <label className="text-[10px] font-black text-[#2D221F] uppercase tracking-[0.2em] block mb-4">Master Flavor Selection</label>
                   <div className="flex flex-wrap gap-3">
-                    {product.flavors.map(flavor => (
+                    {product.flavors?.map(flavor => (
                       <button
                         key={flavor}
                         onClick={() => setSelectedFlavor(flavor)}
@@ -220,11 +220,11 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              {product.sizes?.length > 0 && (
+              {(product.sizes?.length ?? 0) > 0 && (
                 <div>
                   <label className="text-[10px] font-black text-[#2D221F] uppercase tracking-[0.2em] block mb-4">Presentation Size</label>
                   <div className="flex flex-wrap gap-3">
-                    {product.sizes.map(size => (
+                    {product.sizes?.map(size => (
                       <button
                         key={size}
                         onClick={() => setSelectedSize(size)}
