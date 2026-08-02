@@ -198,7 +198,7 @@ export default function ProductDetailPage() {
 
             {/* Selection Options */}
             <div className="space-y-10 mb-12">
-              {product.flavors?.length > 0 && (
+              {(product.flavors?.length ?? 0) > 0 && (
                 <div>
                   <label className="text-[10px] font-black text-[#2D221F] uppercase tracking-[0.2em] block mb-4">Master Flavor Selection</label>
                   <div className="flex flex-wrap gap-3">
