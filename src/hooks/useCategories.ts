@@ -41,7 +41,10 @@ export function useCategories() {
         .select("*")
         .order("name", { ascending: true });
 
-      if (error) throw error;
+      if (error) {
+        console.warn("Supabase categories sync skipped:", error.message);
+        return;
+      }
       
       const dbCategories = data || [];
       setCategories(prev => {
@@ -57,8 +60,7 @@ export function useCategories() {
         return combined;
       });
     } catch (err: any) {
-      console.error("Error fetching categories:", err.message);
-      setError(err.message);
+      console.warn("Supabase categories fetch notice:", err.message);
     } finally {
       setIsLoading(false);
     }

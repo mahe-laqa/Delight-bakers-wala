@@ -23,6 +23,7 @@ export interface Product {
   flavors?: string[];
   sizes?: string[];
   calories?: string;
+  making_process?: string;
   composition?: string;
   ingredients?: string;
   rating?: number;

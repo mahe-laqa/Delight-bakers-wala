@@ -46,7 +46,11 @@ export function useProducts(categoryId?: string) {
       }
 
       const { data, error } = await query;
-      if (error) throw error;
+      if (error) {
+        // Soft warning for unconfigured/unreachable Supabase so local catalog functions cleanly
+        console.warn("Supabase products sync skipped:", error.message);
+        return;
+      }
       
       const dbProducts = data || [];
       setProducts(prev => {
@@ -62,8 +66,7 @@ export function useProducts(categoryId?: string) {
         return combined;
       });
     } catch (err: any) {
-      console.error("Error fetching products:", err.message);
-      setError(err.message);
+      console.warn("Supabase fetch notice:", err.message);
     } finally {
       setIsLoading(false);
     }

@@ -6,6 +6,10 @@ export const useSettings = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchSettings = async () => {
+    if (!supabase) {
+      setIsLoading(false);
+      return;
+    }
     try {
       setIsLoading(true);
       const { data, error } = await supabase
@@ -17,23 +21,24 @@ export const useSettings = () => {
       if (error && error.code !== "PGRST116") throw error;
       if (data) setBakeryPhone(data.value);
     } catch (err: any) {
-      console.error("Error fetching settings:", err.message);
+      console.warn("Notice fetching settings:", err.message);
     } finally {
       setIsLoading(false);
     }
   };
 
   const updateBakeryPhone = async (newNumber: string) => {
+    setBakeryPhone(newNumber);
+    if (!supabase) return true;
     try {
       const { error } = await supabase
         .from("settings")
         .upsert({ id: "bakery_whatsapp", value: newNumber, updated_at: new Date().toISOString() });
 
       if (error) throw error;
-      setBakeryPhone(newNumber);
       return true;
     } catch (err: any) {
-      console.error("Error updating settings:", err.message);
+      console.warn("Notice updating settings:", err.message);
       return false;
     }
   };
